@@ -7,11 +7,19 @@ const eventsRoutes = require("./routes/events");
 const bookingRoutes = require("./routes/booking");
 
 dotenv.config();
+app.use(express.json());
 
 const app = express();
 
-app.use(cors());
-app.use(express.json());
+app.use(
+  cors({
+    origin: [
+      "http://localhost:5173",
+      "https://client-topaz-iota-54.vercel.app",
+    ],
+    credentials: true,
+  }),
+);
 
 // Routes
 app.use("/api/auth", authRoutes);
