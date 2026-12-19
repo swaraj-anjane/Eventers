@@ -55,7 +55,11 @@ exports.createEvent = async (req, res) => {
     });
     res.status(201).json(event);
   } catch (error) {
-    res.status(500).json({ error: error.message });
+    console.log("EVENT CREATION ERROR:", error);
+
+    res.status(500).json({
+      message: error.message,
+    });
   }
 };
 

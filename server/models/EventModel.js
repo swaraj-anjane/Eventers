@@ -27,7 +27,7 @@ const eventSchema = new mongoose.Schema(
       required: true,
     },
     ticketPrice: {
-      type: String,
+      type: Number,
       required: true,
     },
     imageUrl: {
