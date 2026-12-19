@@ -2,6 +2,7 @@ const { sendOtpEmail, sendBookingEvent } = require("../utils/email");
 const Otp = require("../models/Otp");
 const Booking = require("../models/BookingModel");
 const Event = require("../models/EventModel");
+const User = require("../models/User");
 
 const genrateOtp = () => {
   return Math.floor(100000 + Math.random() * 900000).toString();
