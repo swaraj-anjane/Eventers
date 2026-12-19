@@ -7,9 +7,8 @@ const eventsRoutes = require("./routes/events");
 const bookingRoutes = require("./routes/booking");
 
 dotenv.config();
-app.use(express.json());
-
 const app = express();
+app.use(express.json());
 
 app.use(
   cors({
