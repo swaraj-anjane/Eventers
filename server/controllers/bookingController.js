@@ -2,7 +2,6 @@ const { sendOtpEmail, sendBookingEvent } = require("../utils/email");
 const Otp = require("../models/Otp");
 const Booking = require("../models/BookingModel");
 const Event = require("../models/EventModel");
-const User = require("../models/User");
 
 const genrateOtp = () => {
   return Math.floor(100000 + Math.random() * 900000).toString();
@@ -70,7 +69,10 @@ exports.confirmBooking = async (req, res) => {
     return res.status(400).json({ error: "invalid payment status" });
   }
 
-  const booking = await Booking.findById(req.params.id).populate("eventId");
+  // const booking = await Booking.findById(req.params.id).populate("eventId");
+  const booking = await Booking.findById(req.params.id)
+    .populate("eventId")
+    .populate("userId");
   if (!booking) {
     return res.status(404).json({ error: "booking not found" });
   }
@@ -79,6 +81,10 @@ exports.confirmBooking = async (req, res) => {
     return res.status(400).json({ error: "booking is already confirmed" });
   }
   const event = await Event.findById(booking.eventId._id);
+  if (!event) {
+    return res.status(404).json({ error: "event not found" });
+  }
+
   if (event.totalSeats <= 0) {
     return res.status(400).json({ error: "no seats available" });
   }
@@ -91,7 +97,8 @@ exports.confirmBooking = async (req, res) => {
 
   event.totalSeats -= 1;
   await event.save();
-  await sendBookingEvent(req.user.email, event.title, booking._id);
+  // await sendBookingEvent(req.user.email, event.title, booking._id);
+  await sendBookingEvent(booking.userId.email, event.title, booking._id);
   res.json({ message: "booking confirmed" });
 };
 
@@ -123,17 +130,38 @@ exports.cancelBooking = async (req, res) => {
   if (!booking) {
     return res.status(404).json({ error: "booking not found" });
   }
-  if (booking.userId.toString() !== req.user._id.toString()) {
+
+  // if (booking.userId.toString() !== req.user._id.toString()) {
+  //   return res.status(403).json({ error: "unauthorized" });
+  // }
+
+  if (
+    booking.userId.toString() !== req.user._id.toString() &&
+    req.user.role !== "admin"
+  ) {
     return res.status(403).json({ error: "unauthorized" });
   }
+
+  // booking.status = "cancelled";
+  // await booking.save();
+
+  // if (booking.status === "confirmed") {
+  //   const event = await Event.findById(booking.eventId.id);
+  //   event.totalSeats += 1;
+  //   await event.save();
+  // }
+
+  const wasConfirmed = booking.status === "confirmed";
 
   booking.status = "cancelled";
   await booking.save();
 
-  if (booking.status === "confirmed") {
-    const event = await Event.findById(booking.eventId.id);
-    event.totalSeats += 1;
-    await event.save();
+  if (wasConfirmed) {
+    const event = await Event.findById(booking.eventId);
+    if (event) {
+      event.totalSeats += 1;
+      await event.save();
+    }
   }
 
   // await booking.remove();

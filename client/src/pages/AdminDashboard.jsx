@@ -424,7 +424,7 @@ const AdminDashboard = () => {
                         </button>
                         <button
                           onClick={() =>
-                            handleConfirmBooking(booking._id, "not_paid")
+                            handleConfirmBooking(booking._id, "non_paid")
                           }
                           className="flex-1 min-w-[120px] bg-gray-50 text-gray-700 hover:bg-gray-800 hover:text-white border border-gray-200 text-xs font-bold py-2.5 px-3 rounded-lg shadow-sm transition">
                           ✓ Approve Undecided
