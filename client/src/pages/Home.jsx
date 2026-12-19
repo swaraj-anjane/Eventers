@@ -130,9 +130,9 @@ const Home = () => {
               key={event._id}
               className="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-xl transition flex flex-col">
               <div className="h-48 bg-gray-200 overflow-hidden relative">
-                {event.image ?
+                {event.imageUrl ?
                   <img
-                    src={event.image}
+                    src={event.imageUrl}
                     alt={event.title}
                     className="w-full h-full object-cover"
                   />
