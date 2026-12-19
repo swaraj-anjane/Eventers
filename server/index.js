@@ -15,6 +15,7 @@ app.use(
     origin: [
       "http://localhost:5173",
       "https://client-topaz-iota-54.vercel.app",
+      "https://client-jtnd4ytlg-swarajanjane0-gmailcom-projects.vercel.app",
     ],
     credentials: true,
   }),
