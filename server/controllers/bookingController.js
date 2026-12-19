@@ -95,10 +95,25 @@ exports.confirmBooking = async (req, res) => {
 };
 
 exports.getMyBookings = async (req, res) => {
-  const booking = await Booking.find({ userId: req.user._id }).populate(
-    "eventId",
-  );
-  res.json(booking);
+  try {
+    let bookings;
+
+    if (req.user.role === "admin") {
+      // Admin gets all users' bookings
+      bookings = await Booking.find()
+        .populate("eventId")
+        .populate("userId", "name email");
+    } else {
+      // Normal user gets only their own bookings
+      bookings = await Booking.find({
+        userId: req.user._id,
+      }).populate("eventId");
+    }
+
+    res.status(200).json(bookings);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
 };
 
 exports.cancelBooking = async (req, res) => {
