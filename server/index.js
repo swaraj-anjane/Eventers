@@ -1,3 +1,4 @@
+dotenv.config();
 const express = require("express");
 const cors = require("cors");
 const mongoose = require("mongoose");
@@ -6,7 +7,6 @@ const authRoutes = require("./routes/auth");
 const eventsRoutes = require("./routes/events");
 const bookingRoutes = require("./routes/booking");
 
-dotenv.config();
 const app = express();
 app.use(express.json());
 
